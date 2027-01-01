@@ -35,14 +35,14 @@ def fetch_endodontists_by_city_state(city, state):
     for i in range(len(data['results'])):
         firstname.append(data['results'][i]['basic']['first_name'])
         lastname.append(data['results'][i]['basic']['last_name'])
-        address_1.append(data['results'][i]['addresses'][0]['address_1'].lower())
+        address_1.append(data['results'][i]['addresses'][1]['address_1'].lower())
         try:
-            address_2.append(data['results'][i]['addresses'][0]['address_2'].lower())
+            address_2.append(data['results'][i]['addresses'][1]['address_2'].lower())
         except KeyError:
             address_2.append('')  # Use empty string if address_2 is missing
-        city_list.append(data['results'][i]['addresses'][0]['city'].lower())
-        state_list.append(data['results'][i]['addresses'][0]['state'].lower())
-        zip_code.append(data['results'][i]['addresses'][0]['postal_code'][:5])
+        city_list.append(data['results'][i]['addresses'][1]['city'].lower())
+        state_list.append(data['results'][i]['addresses'][1]['state'].lower())
+        zip_code.append(data['results'][i]['addresses'][1]['postal_code'][:5])
         desc.append(data['results'][i]['taxonomies'][0]['desc'].lower())
 
     df = pd.DataFrame({
